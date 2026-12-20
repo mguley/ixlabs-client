@@ -1,0 +1,42 @@
+# golangci-lint v2 configuration: https://golangci-lint.run/docs/configuration/file/
+version: "2"
+
+linters:
+  # errcheck, govet, ineffassign, staticcheck and unused, plus the linters
+  # below, which check conventions from the Google and Uber style guides and
+  # the Go team's guidance.
+  default: standard
+  enable:
+    - bodyclose       # HTTP response bodies are closed
+    - canonicalheader # header names in canonical form
+    - containedctx    # no context.Context stored in a struct
+    - copyloopvar     # no v := v loop copies (Go 1.22 and later)
+    - errname         # ErrFoo sentinels and FooError types
+    - errorlint       # errors.Is and errors.As, not == or type switches
+    - gocritic
+    - intrange        # for i := range n
+    - misspell
+    - modernize       # the modernizers that go fix applies
+    - noctx           # HTTP requests carry a context
+    - nolintlint      # a //nolint names its linter and says why
+    - paralleltest    # tests call t.Parallel
+    - perfsprint      # strconv and errors.New where fmt adds nothing
+    - revive          # golint's successor: names, doc comments, error strings
+    - thelper         # test helpers call t.Helper
+    - tparallel       # parallel subtests have a parallel parent test
+    - unconvert
+    - unparam
+    - usestdlibvars   # http.MethodPost, http.StatusOK and friends
+    - usetesting      # t.Context and t.TempDir in tests
+  settings:
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    presets:
+      # Lets the idiomatic `defer resp.Body.Close()` pass errcheck.
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt

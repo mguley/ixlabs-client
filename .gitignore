@@ -1,0 +1,11 @@
+# Binaries: make build writes bin/ixlabs-client, go build in the root writes ixlabs-client
+/bin/
+/ixlabs-client
+
+# Go and golangci-lint installed by tool/install-go.sh and
+# tool/install-golangci-lint.sh
+/.tools/
+
+# Test binaries and coverage profiles
+*.test
+*.out

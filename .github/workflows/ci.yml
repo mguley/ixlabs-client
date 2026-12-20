@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to the same branch or pull request supersedes the run still
+# going for the previous one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The same version tool/install-golangci-lint.sh and the README install;
+  # keep the three in step.
+  GOLANGCI_LINT_VERSION: v2.16.0
+
+jobs:
+  # The checks make check and make lint run, plus a short fuzz of the
+  # event-stream reader. The tests need no network: they run against fake
+  # MCP servers in memory.
+  go:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: go vet
+        run: go vet ./...
+      - name: go fix
+        # Exits non-zero and prints the diff when a modernizer has a change.
+        run: go fix -diff ./...
+      - name: go build
+        run: |
+          go build -o bin/ixlabs-client .
+          ./bin/ixlabs-client version
+      - name: go test
+        run: go test -race -count=1 ./...
+      - name: fuzz the event-stream reader
+        run: go test -run='^$' -fuzz=FuzzReadEventStream -fuzztime=30s ./internal/mcp
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: ${{ env.GOLANGCI_LINT_VERSION }}
