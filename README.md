@@ -13,6 +13,28 @@ It has no dependencies outside the Go standard library; `go-cmp` is used only in
 - [LABS-MCP-NOTES.md](LABS-MCP-NOTES.md) collects what the Labs docs and the MCP specification say about the server, and which protocol revision ixlabs-client uses with it.
 - [LABS-MCP-TOOLS.md](LABS-MCP-TOOLS.md) lists all 45 tools with every argument and result field, as the server's `tools/list` described them on 2026-12-14.
 
+#### How is this different from labctl?
+
+[labctl](https://github.com/iximiuz/labctl) is the official, general-purpose CLI for iximiuz Labs. It provides playground lifecycle management, SSH access, port forwarding, file transfers, IDE integration, content authoring, and skills for AI agents.
+
+**ixlabs-client is not a replacement for labctl.** It is a small, MCP-focused CLI that communicates directly with the iximiuz Labs MCP server over Streamable HTTP.
+
+Its focus is on:
+
+- Dynamic MCP tool discovery through `tools/list`.
+- Runtime inspection of tool input schemas.
+- Generic invocation of MCP tools through `tools/call`.
+- Machine-readable JSON output.
+- Non-interactive, token-based authentication.
+- A standard library only - Go implementation.
+
+It is useful for shell scripts, CI pipelines, MCP testing and debugging, and agents that have shell access but do not require a native MCP integration.
+
+Both clients operate on the same underlying iximiuz Labs platform and have overlapping functionality. 
+If you need interactive SSH, port forwarding, remote development, or comprehensive platform management, labctl is the better choice.
+
+If you specifically need to discover, inspect, and invoke Labs MCP tools from the command line, ixlabs-client provides a minimal interface for that purpose.
+
 #### Install
 
 Requires Go 1.27.5 or newer.
