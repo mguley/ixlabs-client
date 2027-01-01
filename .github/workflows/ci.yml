@@ -48,6 +48,6 @@ jobs:
       - name: fuzz the event-stream reader
         run: go test -run='^$' -fuzz=FuzzReadEventStream -fuzztime=30s ./internal/mcp
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
